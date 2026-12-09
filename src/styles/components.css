@@ -1,0 +1,500 @@
+/* ============================================================================
+   Sangillence Design System — Reusable Glassmorphism & Layout Components
+   Consumes tokens exclusively from ../theme/design-tokens.css and ../theme/theme.css.
+   Wrapped in @layer components so utility classes via className override cleanly.
+   ============================================================================ */
+
+@layer components {
+  /* --------------------------------------------------------------------------
+     SHARED GLASS SURFACES
+     -------------------------------------------------------------------------- */
+  .sg-glass--subtle {
+    background: var(--sg-glass-subtle-bg);
+    border-color: var(--sg-glass-subtle-border);
+    backdrop-filter: blur(var(--sg-glass-subtle-blur));
+    -webkit-backdrop-filter: blur(var(--sg-glass-subtle-blur));
+    box-shadow: var(--sg-shadow-1);
+  }
+
+  .sg-glass--standard {
+    background: var(--sg-glass-standard-bg);
+    border-color: var(--sg-glass-standard-border);
+    backdrop-filter: blur(var(--sg-glass-standard-blur));
+    -webkit-backdrop-filter: blur(var(--sg-glass-standard-blur));
+    box-shadow: var(--sg-glass-shadow);
+  }
+
+  .sg-glass--elevated {
+    background: var(--sg-glass-elevated-bg);
+    border-color: var(--sg-glass-elevated-border);
+    backdrop-filter: blur(var(--sg-glass-elevated-blur));
+    -webkit-backdrop-filter: blur(var(--sg-glass-elevated-blur));
+    box-shadow: var(--sg-shadow-3);
+  }
+
+  .sg-glass--strong {
+    background: var(--sg-glass-strong-bg);
+    border-color: var(--sg-glass-strong-border);
+    backdrop-filter: blur(var(--sg-glass-strong-blur));
+    -webkit-backdrop-filter: blur(var(--sg-glass-strong-blur));
+    box-shadow: var(--sg-shadow-3);
+  }
+
+  /* --------------------------------------------------------------------------
+     1. GLASS CARD
+     -------------------------------------------------------------------------- */
+  .sg-glass-card {
+    position: relative;
+    display: block;
+    border-width: 1px;
+    border-style: solid;
+    color: var(--sg-text-primary);
+    transition: var(--sg-transition-card);
+    min-width: 0;
+  }
+
+  .sg-glass-card--hoverable:hover {
+    background: var(--sg-bg-glass-hover);
+    border-color: var(--sg-border-strong);
+    box-shadow: var(--sg-glass-hover-shadow);
+    transform: translateY(-2px);
+  }
+
+  /* Padding options */
+  .sg-pad--none {
+    padding: 0;
+  }
+
+  .sg-pad--sm {
+    padding: var(--sg-space-card-pad-sm);
+  }
+
+  .sg-pad--md {
+    padding: var(--sg-space-card-pad);
+  }
+
+  .sg-pad--lg {
+    padding: var(--sg-space-card-pad-lg);
+  }
+
+  .sg-pad--xl {
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+  }
+
+  /* Radius options */
+  .sg-radius--sm {
+    border-radius: var(--sg-radius-sm);
+  }
+
+  .sg-radius--md {
+    border-radius: var(--sg-radius-md);
+  }
+
+  .sg-radius--lg {
+    border-radius: var(--sg-radius-card);
+  }
+
+  .sg-radius--xl {
+    border-radius: var(--sg-radius-card-lg);
+  }
+
+  /* --------------------------------------------------------------------------
+     2. GLASS PANEL
+     Larger architectural containers for product/dashboard/workflow/timeline blocks
+     -------------------------------------------------------------------------- */
+  .sg-glass-panel {
+    position: relative;
+    display: block;
+    border-radius: var(--sg-radius-card-lg);
+    color: var(--sg-text-primary);
+    transition:
+      background-color var(--sg-duration-standard) var(--sg-ease-standard),
+      border-color var(--sg-duration-standard) var(--sg-ease-standard),
+      box-shadow var(--sg-duration-standard) var(--sg-ease-standard);
+    min-width: 0;
+  }
+
+  .sg-glass-panel--bordered {
+    border-width: 1px;
+    border-style: solid;
+  }
+
+  .sg-glass-panel--borderless {
+    border: 0;
+  }
+
+  .sg-glass-panel--elevated {
+    box-shadow: var(--sg-shadow-3);
+  }
+
+  /* --------------------------------------------------------------------------
+     3. GLASS BUTTON
+     -------------------------------------------------------------------------- */
+  .sg-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sg-space-2);
+    font-family: var(--sg-font-sans);
+    font-weight: var(--sg-weight-semibold);
+    letter-spacing: var(--sg-tracking-button);
+    line-height: var(--sg-leading-button);
+    border-radius: var(--sg-radius-button);
+    border-width: 1px;
+    border-style: solid;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: var(--sg-transition-button);
+  }
+
+  .sg-btn:focus-visible {
+    outline: 2px solid var(--sg-border-focus);
+    outline-offset: 2px;
+    box-shadow: var(--sg-focus-ring);
+  }
+
+  .sg-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .sg-btn:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+  }
+
+  .sg-btn--full {
+    width: 100%;
+  }
+
+  /* Sizes (accessible touch targets >= 36px) */
+  .sg-btn--small {
+    min-height: 2.25rem;
+    padding: 0.4375rem 0.875rem;
+    font-size: var(--sg-text-body-sm-size);
+  }
+
+  .sg-btn--medium {
+    min-height: 2.625rem;
+    padding: 0.625rem 1.25rem;
+    font-size: var(--sg-text-button-size);
+  }
+
+  .sg-btn--large {
+    min-height: 3rem;
+    padding: 0.75rem 1.625rem;
+    font-size: var(--sg-text-body-size);
+  }
+
+  /* Variants */
+  .sg-btn--primary {
+    background-color: var(--sg-brand-primary);
+    border-color: transparent;
+    color: var(--sg-text-on-dark);
+    box-shadow: var(--sg-shadow-1);
+  }
+
+  .sg-btn--primary:hover:not(:disabled) {
+    background-color: var(--sg-accent-blue-hover);
+    box-shadow: var(--sg-shadow-2);
+  }
+
+  .sg-btn--secondary {
+    background: var(--sg-glass-elevated-bg);
+    border-color: var(--sg-glass-elevated-border);
+    color: var(--sg-text-primary);
+    backdrop-filter: blur(var(--sg-glass-elevated-blur));
+    -webkit-backdrop-filter: blur(var(--sg-glass-elevated-blur));
+    box-shadow: var(--sg-shadow-1);
+  }
+
+  .sg-btn--secondary:hover:not(:disabled) {
+    background: var(--sg-bg-glass-hover);
+    border-color: var(--sg-border-strong);
+    box-shadow: var(--sg-shadow-2);
+  }
+
+  .sg-btn--outline {
+    background: transparent;
+    border-color: var(--sg-border-strong);
+    color: var(--sg-text-primary);
+  }
+
+  .sg-btn--outline:hover:not(:disabled) {
+    background: var(--sg-brand-tint);
+    border-color: var(--sg-border-focus);
+    color: var(--sg-accent-blue);
+  }
+
+  .sg-btn--ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--sg-text-secondary);
+  }
+
+  .sg-btn--ghost:hover:not(:disabled) {
+    background: var(--sg-brand-tint);
+    color: var(--sg-text-primary);
+  }
+
+  .sg-btn__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     4. GLASS ICON BUTTON
+     -------------------------------------------------------------------------- */
+  .sg-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-width: 1px;
+    border-style: solid;
+    color: var(--sg-text-primary);
+    cursor: pointer;
+    user-select: none;
+    flex-shrink: 0;
+    transition: var(--sg-transition-button);
+  }
+
+  .sg-icon-btn:focus-visible {
+    outline: 2px solid var(--sg-border-focus);
+    outline-offset: 2px;
+    box-shadow: var(--sg-focus-ring);
+  }
+
+  .sg-icon-btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .sg-icon-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .sg-icon-btn--small {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .sg-icon-btn--medium {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .sg-icon-btn--large {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .sg-icon-btn--circle {
+    border-radius: var(--sg-radius-pill);
+  }
+
+  .sg-icon-btn--rounded {
+    border-radius: var(--sg-radius-button);
+  }
+
+  .sg-icon-btn--ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--sg-text-secondary);
+  }
+
+  .sg-icon-btn--ghost:hover:not(:disabled) {
+    background: var(--sg-brand-tint);
+    color: var(--sg-text-primary);
+  }
+
+  .sg-icon-btn--subtle:hover:not(:disabled),
+  .sg-icon-btn--standard:hover:not(:disabled),
+  .sg-icon-btn--elevated:hover:not(:disabled) {
+    background: var(--sg-bg-glass-hover);
+    border-color: var(--sg-border-strong);
+  }
+
+  /* --------------------------------------------------------------------------
+     5. SECTION CONTAINER
+     -------------------------------------------------------------------------- */
+  .sg-section {
+    width: 100%;
+    position: relative;
+  }
+
+  .sg-section--py-none {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .sg-section--py-sm {
+    padding-top: var(--sg-space-section-sm);
+    padding-bottom: var(--sg-space-section-sm);
+  }
+
+  .sg-section--py-md {
+    padding-top: var(--sg-space-section);
+    padding-bottom: var(--sg-space-section);
+  }
+
+  .sg-section--py-lg {
+    padding-top: var(--sg-space-section-lg);
+    padding-bottom: var(--sg-space-section-lg);
+  }
+
+  .sg-section__inner {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--sg-space-container-x);
+    padding-right: var(--sg-space-container-x);
+  }
+
+  .sg-section__inner--narrow {
+    max-width: var(--sg-container-narrow);
+  }
+
+  .sg-section__inner--standard {
+    max-width: var(--sg-container-std);
+  }
+
+  .sg-section__inner--wide {
+    max-width: var(--sg-container-wide);
+  }
+
+  .sg-section__inner--full {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     6. SECTION HEADER
+     -------------------------------------------------------------------------- */
+  .sg-section-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sg-space-3);
+    margin-bottom: var(--sg-space-lg);
+  }
+
+  .sg-section-header--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .sg-section-header--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .sg-section-header--right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .sg-section-header__eyebrow {
+    font-family: var(--sg-font-sans);
+    font-size: var(--sg-text-label-size);
+    font-weight: var(--sg-weight-semibold);
+    line-height: var(--sg-leading-label);
+    letter-spacing: var(--sg-tracking-label);
+    text-transform: uppercase;
+    color: var(--sg-accent-blue);
+  }
+
+  .sg-section-header__title {
+    font-family: var(--sg-font-display);
+    font-weight: var(--sg-weight-bold);
+    color: var(--sg-text-primary);
+    text-wrap: balance;
+    max-width: 24ch;
+    margin: 0;
+  }
+
+  .sg-section-header__title--h1 {
+    font-size: var(--sg-text-h1-size);
+    line-height: var(--sg-leading-h1);
+    letter-spacing: var(--sg-tracking-h1);
+  }
+
+  .sg-section-header__title--h2 {
+    font-size: var(--sg-text-h2-size);
+    line-height: var(--sg-leading-h2);
+    letter-spacing: var(--sg-tracking-h2);
+  }
+
+  .sg-section-header__title--h3 {
+    font-size: var(--sg-text-h3-size);
+    line-height: var(--sg-leading-h3);
+    letter-spacing: var(--sg-tracking-h3);
+  }
+
+  .sg-section-header__title--h4 {
+    font-size: 1.125rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .sg-section-header__description {
+    font-family: var(--sg-font-sans);
+    font-size: var(--sg-text-body-size);
+    line-height: var(--sg-leading-body);
+    color: var(--sg-text-secondary);
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  .sg-section-header__supporting {
+    margin-top: var(--sg-space-2);
+  }
+
+  /* --------------------------------------------------------------------------
+     7. GLASS DIVIDER
+     -------------------------------------------------------------------------- */
+  .sg-divider {
+    border: 0;
+    flex-shrink: 0;
+  }
+
+  .sg-divider--horizontal {
+    width: 100%;
+    height: 1px;
+  }
+
+  .sg-divider--vertical {
+    width: 1px;
+    align-self: stretch;
+    min-height: 1rem;
+  }
+
+  .sg-divider--subtle {
+    background-color: var(--sg-border-subtle);
+  }
+
+  .sg-divider--standard {
+    background-color: var(--sg-border-standard);
+  }
+
+  .sg-divider--h-none { margin-top: 0; margin-bottom: 0; }
+  .sg-divider--h-sm { margin-top: var(--sg-space-3); margin-bottom: var(--sg-space-3); }
+  .sg-divider--h-md { margin-top: var(--sg-space-6); margin-bottom: var(--sg-space-6); }
+  .sg-divider--h-lg { margin-top: var(--sg-space-10); margin-bottom: var(--sg-space-10); }
+
+  .sg-divider--v-none { margin-left: 0; margin-right: 0; }
+  .sg-divider--v-sm { margin-left: var(--sg-space-2); margin-right: var(--sg-space-2); }
+  .sg-divider--v-md { margin-left: var(--sg-space-4); margin-right: var(--sg-space-4); }
+  .sg-divider--v-lg { margin-left: var(--sg-space-6); margin-right: var(--sg-space-6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-glass-card--hoverable:hover,
+  .sg-btn:active:not(:disabled),
+  .sg-icon-btn:active:not(:disabled) {
+    transform: none;
+  }
+}

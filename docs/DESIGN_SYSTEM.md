@@ -5,7 +5,9 @@ Centralized visual language, semantic token architecture, and styling guidelines
 **Authoritative source files:**
 - [src/theme/design-tokens.css](../src/theme/design-tokens.css) — Theme-invariant typography, spacing, layout, border radius, motion, breakpoint, and z-index tokens.
 - [src/theme/theme.css](../src/theme/theme.css) — Independently calibrated Light (`:root, [data-theme="light"]`) and Dark (`[data-theme="dark"], .dark`) semantic palettes, glassmorphism variants, and elevation shadows.
+- [src/styles/components.css](../src/styles/components.css) — Centralized reusable glassmorphism & layout component styles.
 - [src/index.css](../src/index.css) — Global entry CSS importing tokens, mapping Tailwind CSS v4 `@theme` utilities, unifying the `Givonic` `@font-face` family, and preserving legacy utilities.
+- [docs/GLASS_COMPONENTS.md](./GLASS_COMPONENTS.md) — API, variant, accessibility, and usage reference for the reusable UI component library.
 
 ---
 
