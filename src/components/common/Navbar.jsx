@@ -96,18 +96,18 @@ function Navbar({
                 orientation="vertical"
                 variant="standard"
                 spacing="sm"
-                className="hidden sm:block"
+                className="hidden sm:block lg:hidden xl:block"
               />
               {productContext.path ? (
                 <Link
                   to={productContext.path}
-                  className="sg-navbar__product-pill hidden sm:inline-flex"
+                  className="sg-navbar__product-pill hidden sm:inline-flex lg:hidden xl:inline-flex"
                   onClick={closeMenu}
                 >
                   {productContext.label}
                 </Link>
               ) : (
-                <span className="sg-navbar__product-pill hidden sm:inline-flex">
+                <span className="sg-navbar__product-pill hidden sm:inline-flex lg:hidden xl:inline-flex">
                   {productContext.label}
                 </span>
               )}

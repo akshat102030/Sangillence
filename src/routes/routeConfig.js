@@ -8,6 +8,7 @@ export const routeGroups = {
   corporate: {
     layout: 'CorporateLayout',
     routes: [
+      { id: 'naivisense', path: ROUTE_PATHS.NAIVISENSE, title: 'NaiviSense by Sangillence' },
       { id: 'about', path: ROUTE_PATHS.ABOUT, title: 'About Sangillence' },
       { id: 'careers', path: ROUTE_PATHS.CAREERS, title: 'Careers' },
       { id: 'contact', path: ROUTE_PATHS.CONTACT, title: 'Contact Us' },

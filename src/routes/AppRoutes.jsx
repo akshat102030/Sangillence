@@ -4,7 +4,8 @@ import { CorporateLayout, SoboLayout } from '../layouts';
 import RouteFallback from './RouteFallback';
 import { ROUTE_PATHS } from './routePaths';
 
-// Corporate & Company Pages (lazy-loaded per route)
+// Corporate & Flagship Product Pages (lazy-loaded per route)
+const NaiviSensePage = lazy(() => import('../pages/NaiviSensePage'));
 const AboutPage = lazy(() => import('../pages/AboutPage'));
 const CareersPage = lazy(() => import('../pages/CareersPage'));
 const ContactUsPage = lazy(() => import('../pages/ContactUsPage'));
@@ -51,8 +52,21 @@ function AppRoutes() {
           <Route path={ROUTE_PATHS.CONTACT} element={<ContactUsPage />} />
           <Route path={ROUTE_PATHS.MENTORSHIP} element={<MentorShipPage />} />
           <Route path={ROUTE_PATHS.OLYMPIAD} element={<OlympiadPage />} />
-          {/* Future Prompt 07+ NaiviSense route registers here under CorporateLayout */}
           <Route path="*" element={<NotFoundPage />} />
+        </Route>
+
+        {/* Flagship Product Showcase (reuses CorporateLayout with productContext pill) */}
+        <Route
+          element={
+            <CorporateLayout
+              productContext={{
+                label: 'NaiviSense',
+                path: ROUTE_PATHS.NAIVISENSE,
+              }}
+            />
+          }
+        >
+          <Route path={ROUTE_PATHS.NAIVISENSE} element={<NaiviSensePage />} />
         </Route>
 
         {/* SOBO Portal & School-Access Layout (Navbar + Footer, no corporate re-wrapping of exam UI) */}

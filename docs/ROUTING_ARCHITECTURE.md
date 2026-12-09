@@ -37,6 +37,7 @@ Shares the sticky `Navbar` and `Footer`.
 
 | Path | Component | Dynamic Params | Notes |
 | --- | --- | --- | --- |
+| `/naivisense` | `NaiviSensePage` | — | Flagship NaiviSense product architecture (`productContext` pill in Navbar). |
 | `/about` | `AboutPage` | — | Company identity & information. |
 | `/careers` | `CareersPage` | — | Careers listings. |
 | `/contactUs` | `ContactUsPage` | — | Contact page (URL preserved for external links). |
@@ -67,7 +68,7 @@ Shares the sticky `Navbar` and `Footer`.
 
 ## 4. Navigation Configuration Sync
 
-`src/config/navigation.js` imports `ROUTE_PATHS` so every navbar link (`SOBO`, `Mentorship`, `Olympiad`, `About`, `Careers`, `Contact`) and `brandConfig.homePath` (`ROUTE_PATHS.ROOT`) maps to an active route in `AppRoutes.jsx`. Legacy `Home` and `Explora` tabs remain omitted from top navigation while `/`, `/home`, `/ai-hackathon`, and `/explora` stay directly accessible by URL.
+`src/config/navigation.js` imports `ROUTE_PATHS` so every navbar link (`NaiviSense`, `SOBO`, `Mentorship`, `Olympiad`, `About`, `Careers`, `Contact`) and `brandConfig.homePath` (`ROUTE_PATHS.ROOT`) maps to an active route in `AppRoutes.jsx`. Legacy `Home` and `Explora` tabs remain omitted from top navigation while `/`, `/home`, `/ai-hackathon`, and `/explora` stay directly accessible by URL.
 
 ## 5. Scroll Restoration (`ScrollManager`)
 
@@ -82,11 +83,11 @@ Shares the sticky `Navbar` and `Footer`.
 
 `src/routes/AppRoutes.jsx` uses `React.lazy` for page modules inside `<Suspense fallback={<RouteFallback />}>`, keeping heavy Three.js (`SoboLandingPage`), PDF/Canvas/Chart (`StudentDashboard`), and standalone programme bundles split from the initial corporate entry chunk.
 
-## 7. Future NaiviSense Integration (Prompt 07+)
+## 7. NaiviSense Integration
 
-1. Add `NAIVISENSE: '/naivisense'` to `ROUTE_PATHS` in `src/routes/routePaths.js` (and `routeGroups.corporate` in `src/routes/routeConfig.js`).
-2. Lazy-import `NaiviSensePage` and register `<Route path={ROUTE_PATHS.NAIVISENSE} element={<NaiviSensePage />} />` inside `<Route element={<CorporateLayout />}>` in `src/routes/AppRoutes.jsx`.
-3. Add the navigation entry in `src/config/navigation.js` so `CorporateLayout`'s sticky `Navbar` exposes NaiviSense without creating a duplicate navbar.
+- `ROUTE_PATHS.NAIVISENSE` (`/naivisense`) is registered inside `AppRoutes.jsx` under `CorporateLayout` with `productContext={{ label: 'NaiviSense', path: ROUTE_PATHS.NAIVISENSE }}`.
+- `src/config/navigation.js` exposes the `NaiviSense` desktop/mobile nav link.
+- Detailed section architecture is documented in `docs/NAIVISENSE_ARCHITECTURE.md`.
 
 ## 8. Deployment & SPA Deep-Link Fallback
 

@@ -1,15 +1,13 @@
 /**
  * Authoritative route path constants for the Sangillence application.
  * Existing public URLs and dynamic parameters are preserved for backward compatibility.
- *
- * Planned Prompt 07+ extension:
- *   NAIVISENSE: '/naivisense'
  */
 export const ROUTE_PATHS = {
   ROOT: '/',
   HOME: '/home',
 
-  // Corporate & Company Pages
+  // Corporate & Flagship Product Pages
+  NAIVISENSE: '/naivisense',
   ABOUT: '/about',
   CAREERS: '/careers',
   CONTACT: '/contactUs',
