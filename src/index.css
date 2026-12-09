@@ -92,6 +92,15 @@
     text-rendering: optimizeLegibility;
   }
 
+  body {
+    background-color: var(--sg-bg-primary);
+    color: var(--sg-text-primary);
+    font-family: var(--sg-font-sans);
+    transition:
+      background-color var(--sg-duration-standard) var(--sg-ease-standard),
+      color var(--sg-duration-standard) var(--sg-ease-standard);
+  }
+
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--sg-border-focus);
     outline-offset: 2px;

@@ -91,23 +91,23 @@ function SoboPage() {
   }, [schoolId])
 
   return (
-    <div className="min-h-[60vh] w-full flex items-center justify-center py-12">
-      <form onSubmit={handleSubmit} className="w-full max-w-md space-y-5 px-6 py-8 rounded-xl border border-gray-200 shadow-sm bg-white">
+    <div className="min-h-[60vh] w-full flex items-center justify-center py-12 px-4">
+      <form onSubmit={handleSubmit} className="w-full max-w-md space-y-5 px-6 py-8 rounded-xl border border-[var(--sg-border-standard)] shadow-[var(--sg-shadow-2)] bg-[var(--sg-bg-elevated)] text-[var(--sg-text-primary)]">
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold text-gray-900">{schoolConfig ? `${schoolConfig.name} — SOBO Access` : 'SOBO Access'}</h1>
+          <h1 className="text-2xl font-semibold text-[var(--sg-text-primary)]">{schoolConfig ? `${schoolConfig.name} — SOBO Access` : 'SOBO Access'}</h1>
           {schoolConfig && (
-            <p className={`text-sm ${schoolConfig.accent}`}>You are accessing the portal for {schoolConfig.name}.</p>
+            <p className="text-sm text-[var(--sg-accent-blue)]">You are accessing the portal for {schoolConfig.name}.</p>
           )}
         </div>
 
         <div className="space-y-2">
-          <label htmlFor="school" className="block text-sm font-medium text-gray-700">School</label>
+          <label htmlFor="school" className="block text-sm font-medium text-[var(--sg-text-secondary)]">School</label>
           <select
             id="school"
             name="school"
             value={formData.school}
             onChange={handleChange}
-            className="block w-full rounded-md border-gray-300 shadow-sm focus:border-black focus:ring-black"
+            className="block w-full rounded-md border border-[var(--sg-border-strong)] bg-[var(--sg-bg-primary)] text-[var(--sg-text-primary)] px-3 py-2 shadow-sm focus:border-[var(--sg-border-focus)] focus:ring-[var(--sg-border-focus)]"
             required
           >
             {schools.map(s => (
@@ -119,50 +119,50 @@ function SoboPage() {
         {schoolConfig && (
           <>
             <div className="space-y-2">
-              <label htmlFor="studentName" className="block text-sm font-medium text-gray-700">Student Name</label>
+              <label htmlFor="studentName" className="block text-sm font-medium text-[var(--sg-text-secondary)]">Student Name</label>
               <input
                 id="studentName"
                 name="studentName"
                 type="text"
                 value={formData.studentName}
                 onChange={handleChange}
-                className="block w-full rounded-md border-gray-300 shadow-sm focus:border-black focus:ring-black"
+                className="block w-full rounded-md border border-[var(--sg-border-strong)] bg-[var(--sg-bg-primary)] text-[var(--sg-text-primary)] placeholder:text-[var(--sg-text-muted)] px-3 py-2 shadow-sm focus:border-[var(--sg-border-focus)] focus:ring-[var(--sg-border-focus)]"
                 placeholder="Enter full name"
                 required
               />
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="dateOfBirth" className="block text-sm font-medium text-gray-700">Date of Birth</label>
+              <label htmlFor="dateOfBirth" className="block text-sm font-medium text-[var(--sg-text-secondary)]">Date of Birth</label>
               <DateWithCalendar
                 value={formData.dateOfBirth}
                 onChange={(val) => setFormData(prev => ({ ...prev, dateOfBirth: val }))}
               />
-              <p className="text-xs text-gray-500">Type the date or pick from calendar (DD/MM/YYYY)</p>
+              <p className="text-xs text-[var(--sg-text-muted)]">Type the date or pick from calendar (DD/MM/YYYY)</p>
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="rollNo" className="block text-sm font-medium text-gray-700">Roll No</label>
+              <label htmlFor="rollNo" className="block text-sm font-medium text-[var(--sg-text-secondary)]">Roll No</label>
               <input
                 id="rollNo"
                 name="rollNo"
                 type="text"
                 value={formData.rollNo}
                 onChange={handleChange}
-                className="block w-full rounded-md border-gray-300 shadow-sm focus:border-black focus:ring-black"
+                className="block w-full rounded-md border border-[var(--sg-border-strong)] bg-[var(--sg-bg-primary)] text-[var(--sg-text-primary)] placeholder:text-[var(--sg-text-muted)] px-3 py-2 shadow-sm focus:border-[var(--sg-border-focus)] focus:ring-[var(--sg-border-focus)]"
                 placeholder="Enter roll number"
                 required
               />
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="class" className="block text-sm font-medium text-gray-700">Class</label>
+              <label htmlFor="class" className="block text-sm font-medium text-[var(--sg-text-secondary)]">Class</label>
               <select
                 id="class"
                 name="class"
                 value={formData.class}
                 onChange={handleChange}
-                className="block w-full rounded-md border-gray-300 shadow-sm focus:border-black focus:ring-black"
+                className="block w-full rounded-md border border-[var(--sg-border-strong)] bg-[var(--sg-bg-primary)] text-[var(--sg-text-primary)] px-3 py-2 shadow-sm focus:border-[var(--sg-border-focus)] focus:ring-[var(--sg-border-focus)]"
                 required
               >
                 <option value="">Choose Class</option>
@@ -178,13 +178,13 @@ function SoboPage() {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="section" className="block text-sm font-medium text-gray-700">Section</label>
+              <label htmlFor="section" className="block text-sm font-medium text-[var(--sg-text-secondary)]">Section</label>
               <select
                 id="section"
                 name="section"
                 value={formData.section}
                 onChange={handleChange}
-                className="block w-full rounded-md border-gray-300 shadow-sm focus:border-black focus:ring-black"
+                className="block w-full rounded-md border border-[var(--sg-border-strong)] bg-[var(--sg-bg-primary)] text-[var(--sg-text-primary)] px-3 py-2 shadow-sm focus:border-[var(--sg-border-focus)] focus:ring-[var(--sg-border-focus)]"
                 required
               >
                 <option value="">Choose Section</option>
@@ -201,14 +201,14 @@ function SoboPage() {
 
         <button
           type="submit"
-          className={`w-full rounded-md text-white py-2.5 font-medium ${schoolConfig ? schoolConfig.primary : 'bg-black hover:bg-gray-900'}`}
+          className={`w-full rounded-md text-white py-2.5 font-medium ${schoolConfig ? schoolConfig.primary : 'bg-[var(--sg-brand-primary)] hover:bg-[var(--sg-accent-blue-hover)]'}`}
         >
           Continue
         </button>
 
         {schoolConfig && (
-          <div className="text-center text-sm text-gray-600">
-            Not your school? <Link to="/sobo/access" className="underline">Change school</Link>
+          <div className="text-center text-sm text-[var(--sg-text-secondary)]">
+            Not your school? <Link to="/sobo/access" className="underline text-[var(--sg-text-link)]">Change school</Link>
           </div>
         )}
       </form>
@@ -244,13 +244,13 @@ function DateWithCalendar({ value, onChange }) {
         placeholder="DD/MM/YYYY"
         value={value}
         onChange={handleManualChange}
-        className="flex-1 rounded-md border-gray-300 shadow-sm focus:border-black focus:ring-black"
+        className="flex-1 rounded-md border border-[var(--sg-border-strong)] bg-[var(--sg-bg-primary)] text-[var(--sg-text-primary)] placeholder:text-[var(--sg-text-muted)] px-3 py-2 shadow-sm focus:border-[var(--sg-border-focus)] focus:ring-[var(--sg-border-focus)]"
         required
       />
       <button
         type="button"
         onClick={openCalendar}
-        className="px-3 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-50"
+        className="px-3 rounded-md border border-[var(--sg-border-strong)] text-[var(--sg-text-primary)] hover:bg-[var(--sg-brand-tint)]"
         aria-label="Open calendar"
       >
         📅

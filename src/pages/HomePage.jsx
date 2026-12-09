@@ -6,7 +6,7 @@ function HomePage() {
   const showTopBar = pathname === "/";
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[var(--sg-bg-primary)] text-[var(--sg-text-primary)] transition-colors duration-200">
       {showTopBar && <Navbar />}
       {/* Empty home/landing page — ready for new design */}
     </div>

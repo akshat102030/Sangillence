@@ -144,7 +144,7 @@ function StudentLoginForm() {
     <div className="min-h-screen py-4 sm:py-8 px-3 sm:px-6 lg:px-8">
       <div className="relative z-10 px-2 sm:px-4">
         <div className="max-w-4xl mx-auto w-full">
-          <div className="relative backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-xl sm:shadow-2xl border border-slate-200/50 overflow-hidden">
+          <div className="relative bg-[var(--sg-bg-elevated)] text-[var(--sg-text-primary)] backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-[var(--sg-shadow-3)] border border-[var(--sg-border-standard)] overflow-hidden">
             {/* Header with geometric background - Mobile Optimized */}
             <div className="relative p-4 sm:p-6 md:p-8">
               {/* Background with geometric accent */}
@@ -198,7 +198,7 @@ function StudentLoginForm() {
                   <div>
                     <label
                       htmlFor="school"
-                      className="block text-sm font-semibold text-slate-700 mb-1 sm:mb-2"
+                      className="block text-sm font-semibold text-[var(--sg-text-secondary)] mb-1 sm:mb-2"
                     >
                       School <span className="text-red-500">*</span>
                     </label>
@@ -208,8 +208,8 @@ function StudentLoginForm() {
                       value={formData.school}
                       onChange={handleChange}
                       className={`block w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border ${
-                        errors.school ? "border-red-500" : "border-slate-300"
-                      } bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm sm:text-base`}
+                        errors.school ? "border-red-500" : "border-[var(--sg-border-strong)]"
+                      } bg-[var(--sg-bg-primary)] text-[var(--sg-text-primary)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--sg-border-focus)] focus:border-transparent transition text-sm sm:text-base`}
                       required
                     >
                       {schools.map((s) => (
@@ -234,7 +234,7 @@ function StudentLoginForm() {
                       <div>
                         <label
                           htmlFor="fullName"
-                          className="block text-sm font-semibold text-slate-700 mb-1 sm:mb-2"
+                          className="block text-sm font-semibold text-[var(--sg-text-secondary)] mb-1 sm:mb-2"
                         >
                           Student Name <span className="text-red-500">*</span>
                         </label>
@@ -247,8 +247,8 @@ function StudentLoginForm() {
                           className={`block w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border ${
                             errors.fullName
                               ? "border-red-500"
-                              : "border-slate-300"
-                          } bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm sm:text-base`}
+                              : "border-[var(--sg-border-strong)]"
+                          } bg-[var(--sg-bg-primary)] text-[var(--sg-text-primary)] placeholder:text-[var(--sg-text-muted)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--sg-border-focus)] focus:border-transparent transition text-sm sm:text-base`}
                           placeholder="Enter full name"
                           required
                         />
@@ -263,7 +263,7 @@ function StudentLoginForm() {
                       <div>
                         <label
                           htmlFor="dateOfBirth"
-                          className="block text-sm font-semibold text-slate-700 mb-1 sm:mb-2"
+                          className="block text-sm font-semibold text-[var(--sg-text-secondary)] mb-1 sm:mb-2"
                         >
                           Date of Birth <span className="text-red-500">*</span>
                         </label>
@@ -289,7 +289,7 @@ function StudentLoginForm() {
                             {errors.dob}
                           </p>
                         )}
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-[var(--sg-text-muted)]">
                           Type or pick from calendar (DD/MM/YYYY)
                         </p>
                       </div>
@@ -331,7 +331,7 @@ function StudentLoginForm() {
                         <div>
                           <label
                             htmlFor="class"
-                            className="block text-sm font-semibold text-slate-700 mb-1 sm:mb-2"
+                            className="block text-sm font-semibold text-[var(--sg-text-secondary)] mb-1 sm:mb-2"
                           >
                             Class <span className="text-red-500">*</span>
                           </label>
@@ -341,8 +341,8 @@ function StudentLoginForm() {
                             value={formData.class}
                             onChange={handleChange}
                             className={`block w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border ${
-                              errors.class ? "border-red-500" : "border-slate-300"
-                            } bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm sm:text-base`}
+                              errors.class ? "border-red-500" : "border-[var(--sg-border-strong)]"
+                            } bg-[var(--sg-bg-primary)] text-[var(--sg-text-primary)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--sg-border-focus)] focus:border-transparent transition text-sm sm:text-base`}
                             required
                           >
                             <option value="">Choose Class</option>
@@ -366,7 +366,7 @@ function StudentLoginForm() {
                         <div>
                           <label
                             htmlFor="section"
-                            className="block text-sm font-semibold text-slate-700 mb-1 sm:mb-2"
+                            className="block text-sm font-semibold text-[var(--sg-text-secondary)] mb-1 sm:mb-2"
                           >
                             Section <span className="text-red-500">*</span>
                           </label>
@@ -378,8 +378,8 @@ function StudentLoginForm() {
                             className={`block w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border ${
                               errors.section
                                 ? "border-red-500"
-                                : "border-slate-300"
-                            } bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm sm:text-base`}
+                                : "border-[var(--sg-border-strong)]"
+                            } bg-[var(--sg-bg-primary)] text-[var(--sg-text-primary)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--sg-border-focus)] focus:border-transparent transition text-sm sm:text-base`}
                             required
                           >
                             <option value="">Choose Section</option>
@@ -503,8 +503,8 @@ function DateWithCalendar({ value, onChange, error, isMobile }) {
         value={value}
         onChange={handleManualChange}
         className={`flex-1 px-3 sm:px-4 py-2 sm:py-3 rounded-lg border ${
-          error ? "border-red-500" : "border-slate-300"
-        } bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm sm:text-base`}
+          error ? "border-red-500" : "border-[var(--sg-border-strong)]"
+        } bg-[var(--sg-bg-elevated)] text-[var(--sg-text-primary)] placeholder:text-[var(--sg-text-muted)] shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--sg-border-focus)] focus:border-transparent transition text-sm sm:text-base`}
         required
       />
       <button
@@ -512,7 +512,7 @@ function DateWithCalendar({ value, onChange, error, isMobile }) {
         onClick={openCalendar}
         className={`${
           isMobile ? "px-3" : "px-4"
-        } rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition text-sm sm:text-base`}
+        } rounded-lg border border-[var(--sg-border-strong)] text-[var(--sg-text-primary)] hover:bg-[var(--sg-brand-tint)] transition text-sm sm:text-base`}
         aria-label="Open calendar"
       >
         📅

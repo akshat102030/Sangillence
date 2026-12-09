@@ -7,6 +7,23 @@
 
   <link rel="icon" type="image/png" href="/assets/sangillenceLogo.png" />
 
+  <script>
+    (function () {
+      try {
+        var key = 'sangillence-theme';
+        var stored = window.localStorage.getItem(key);
+        var theme = (stored === 'light' || stored === 'dark')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        if (theme === 'dark') root.classList.add('dark');
+        else root.classList.remove('dark');
+        root.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
+
   <title>Sangillence</title>
   <meta name="description"
     content="Join the Gwalior AI Summit and AI Synergy Hackathon 2026. Build innovative AI solutions, compete for top prizes, and network with tech leaders in Gwalior." />
