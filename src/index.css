@@ -1,5 +1,104 @@
 @import "tailwindcss";
-@tailwind utilities;
+@import "./theme/design-tokens.css";
+@import "./theme/theme.css";
+
+@theme {
+  --color-sg-brand: var(--sg-brand-primary);
+  --color-sg-brand-secondary: var(--sg-brand-secondary);
+  --color-sg-accent-blue: var(--sg-accent-blue);
+  --color-sg-accent-green: var(--sg-accent-green);
+  --color-sg-bg-primary: var(--sg-bg-primary);
+  --color-sg-bg-secondary: var(--sg-bg-secondary);
+  --color-sg-bg-elevated: var(--sg-bg-elevated);
+  --color-sg-bg-section: var(--sg-bg-section);
+  --color-sg-bg-glass: var(--sg-bg-glass);
+  --color-sg-text-primary: var(--sg-text-primary);
+  --color-sg-text-secondary: var(--sg-text-secondary);
+  --color-sg-text-muted: var(--sg-text-muted);
+  --color-sg-border: var(--sg-border-standard);
+  --color-sg-border-subtle: var(--sg-border-subtle);
+  --color-sg-border-glass: var(--sg-border-glass);
+  --color-sg-border-strong: var(--sg-border-strong);
+  --color-sg-success: var(--sg-status-success);
+  --color-sg-warning: var(--sg-status-warning);
+  --color-sg-error: var(--sg-status-error);
+  --color-sg-info: var(--sg-status-info);
+
+  --font-sg-sans: var(--sg-font-sans);
+  --font-sg-display: var(--sg-font-display);
+  --font-sg-mono: var(--sg-font-mono);
+
+  --radius-sg-card: var(--sg-radius-card);
+  --radius-sg-button: var(--sg-radius-button);
+  --radius-sg-input: var(--sg-radius-input);
+  --radius-sg-modal: var(--sg-radius-modal);
+  --radius-sg-pill: var(--sg-radius-pill);
+
+  --shadow-sg-1: var(--sg-shadow-1);
+  --shadow-sg-2: var(--sg-shadow-2);
+  --shadow-sg-3: var(--sg-shadow-3);
+  --shadow-sg-4: var(--sg-shadow-4);
+}
+
+/* Unified Givonic family weight mappings for design-token typography */
+@font-face {
+  font-family: 'Givonic';
+  src: url('../assets/font/Givonic-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Givonic';
+  src: url('../assets/font/Givonic-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Givonic';
+  src: url('../assets/font/Givonic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Givonic';
+  src: url('../assets/font/Givonic-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Givonic';
+  src: url('../assets/font/Givonic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Givonic';
+  src: url('../assets/font/Givonic-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--sg-border-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Legacy Givonic @font-face declarations preserved for existing pages */
 @font-face {
   font-family: 'Givonic-black';
   src: url('../assets/font/Givonic-Black.ttf') format('truetype');

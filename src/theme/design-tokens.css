@@ -1,0 +1,185 @@
+/* ============================================================================
+   Sangillence Design System — Foundational Design Tokens
+   Theme-invariant scales: typography, spacing, layout, radii, motion, breakpoints.
+   Semantic color, glassmorphism, and shadow tokens live in ./theme.css.
+   ============================================================================ */
+
+:root {
+  /* --------------------------------------------------------------------------
+     1. TYPOGRAPHY STANDARDS
+     Uses existing local Givonic font assets paired with clean system fallback
+     and JetBrains Mono for technical/code telemetry.
+     -------------------------------------------------------------------------- */
+  --sg-font-sans: 'Givonic', 'Givonic-regular', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sg-font-display: 'Givonic', 'Givonic-bold', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sg-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Font Weights */
+  --sg-weight-thin: 100;
+  --sg-weight-light: 300;
+  --sg-weight-regular: 400;
+  --sg-weight-medium: 500;
+  --sg-weight-semibold: 600;
+  --sg-weight-bold: 700;
+  --sg-weight-black: 900;
+
+  /* Type Scale — Sizes (fluid clamp on display/headings for mobile comfort) */
+  --sg-text-display-size: clamp(2.25rem, 4.5vw + 0.75rem, 4rem);     /* 36px -> 64px */
+  --sg-text-h1-size: clamp(1.875rem, 3vw + 0.75rem, 3rem);           /* 30px -> 48px */
+  --sg-text-h2-size: clamp(1.5rem, 2vw + 0.75rem, 2.25rem);          /* 24px -> 36px */
+  --sg-text-h3-size: clamp(1.25rem, 1vw + 0.875rem, 1.5rem);         /* 20px -> 24px */
+  --sg-text-body-size: 1rem;                                          /* 16px */
+  --sg-text-body-sm-size: 0.875rem;                                   /* 14px */
+  --sg-text-caption-size: 0.75rem;                                    /* 12px */
+  --sg-text-label-size: 0.75rem;                                      /* 12px */
+  --sg-text-button-size: 0.9375rem;                                   /* 15px */
+  --sg-text-nav-size: 0.875rem;                                       /* 14px */
+
+  /* Line Heights */
+  --sg-leading-display: 1.08;
+  --sg-leading-h1: 1.15;
+  --sg-leading-h2: 1.22;
+  --sg-leading-h3: 1.3;
+  --sg-leading-body: 1.625;
+  --sg-leading-body-sm: 1.55;
+  --sg-leading-caption: 1.4;
+  --sg-leading-label: 1.33;
+  --sg-leading-button: 1.2;
+  --sg-leading-nav: 1.25;
+
+  /* Letter Spacing */
+  --sg-tracking-display: -0.03em;
+  --sg-tracking-h1: -0.025em;
+  --sg-tracking-h2: -0.02em;
+  --sg-tracking-h3: -0.015em;
+  --sg-tracking-body: 0em;
+  --sg-tracking-caption: 0.01em;
+  --sg-tracking-label: 0.06em;
+  --sg-tracking-button: 0.005em;
+  --sg-tracking-nav: 0.01em;
+
+  /* --------------------------------------------------------------------------
+     2. SPACING & LAYOUT TOKENS (4px base unit)
+     -------------------------------------------------------------------------- */
+  --sg-space-0: 0px;
+  --sg-space-1: 0.25rem;   /* 4px */
+  --sg-space-2: 0.5rem;    /* 8px */
+  --sg-space-3: 0.75rem;   /* 12px */
+  --sg-space-4: 1rem;      /* 16px */
+  --sg-space-5: 1.25rem;   /* 20px */
+  --sg-space-6: 1.5rem;    /* 24px */
+  --sg-space-8: 2rem;      /* 32px */
+  --sg-space-10: 2.5rem;   /* 40px */
+  --sg-space-12: 3rem;     /* 48px */
+  --sg-space-16: 4rem;     /* 64px */
+  --sg-space-20: 5rem;     /* 80px */
+  --sg-space-24: 6rem;     /* 96px */
+
+  /* Semantic Spacing Aliases */
+  --sg-space-xs: var(--sg-space-2);
+  --sg-space-sm: var(--sg-space-4);
+  --sg-space-md: var(--sg-space-6);
+  --sg-space-lg: var(--sg-space-10);
+  --sg-space-xl: var(--sg-space-16);
+
+  --sg-space-section-sm: clamp(3rem, 5vw, 4.5rem);
+  --sg-space-section: clamp(4rem, 7vw, 6.5rem);
+  --sg-space-section-lg: clamp(5rem, 9vw, 8rem);
+
+  --sg-space-container-x: clamp(1rem, 4vw, 3rem);
+  --sg-space-page-margin: clamp(1rem, 3vw, 2.5rem);
+  --sg-space-card-pad-sm: var(--sg-space-4);
+  --sg-space-card-pad: var(--sg-space-6);
+  --sg-space-card-pad-lg: var(--sg-space-8);
+  --sg-space-gap-sm: var(--sg-space-3);
+  --sg-space-gap-md: var(--sg-space-6);
+  --sg-space-gap-lg: var(--sg-space-10);
+
+  /* Layout Dimensions */
+  --sg-container-narrow: 48rem;   /* 768px */
+  --sg-container-std: 72rem;      /* 1152px */
+  --sg-container-max: 80rem;      /* 1280px */
+  --sg-container-wide: 90rem;     /* 1440px */
+  --sg-navbar-height: 4.5rem;     /* 72px */
+  --sg-sidebar-width: 17.5rem;    /* 280px */
+  --sg-mobile-pad-x: 1rem;        /* 16px */
+
+  /* Responsive Breakpoints (1:1 aligned with Tailwind CSS v4 defaults) */
+  --sg-bp-mobile: 640px;          /* sm */
+  --sg-bp-tablet: 768px;          /* md */
+  --sg-bp-laptop: 1024px;         /* lg */
+  --sg-bp-desktop: 1280px;        /* xl */
+  --sg-bp-desktop-lg: 1536px;     /* 2xl */
+
+  /* --------------------------------------------------------------------------
+     3. BORDER RADIUS & SHAPE STANDARDS
+     -------------------------------------------------------------------------- */
+  --sg-radius-xs: 0.375rem;       /* 6px */
+  --sg-radius-sm: 0.5rem;         /* 8px */
+  --sg-radius-md: 0.75rem;        /* 12px */
+  --sg-radius-lg: 1rem;           /* 16px */
+  --sg-radius-xl: 1.25rem;        /* 20px */
+  --sg-radius-2xl: 1.5rem;        /* 24px */
+  --sg-radius-pill: 9999px;
+
+  /* Semantic Component Radii */
+  --sg-radius-card: var(--sg-radius-lg);
+  --sg-radius-card-lg: var(--sg-radius-xl);
+  --sg-radius-button: var(--sg-radius-md);
+  --sg-radius-input: var(--sg-radius-md);
+  --sg-radius-modal: var(--sg-radius-xl);
+  --sg-radius-nav-item: var(--sg-radius-pill);
+
+  /* --------------------------------------------------------------------------
+     4. MOTION & TRANSITION TOKENS
+     -------------------------------------------------------------------------- */
+  --sg-duration-fast: 150ms;
+  --sg-duration-standard: 240ms;
+  --sg-duration-slow: 400ms;
+
+  --sg-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --sg-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --sg-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --sg-transition-fast: var(--sg-duration-fast) var(--sg-ease-in-out);
+  --sg-transition-standard: var(--sg-duration-standard) var(--sg-ease-standard);
+  --sg-transition-slow: var(--sg-duration-slow) var(--sg-ease-standard);
+
+  --sg-transition-card:
+    transform var(--sg-duration-standard) var(--sg-ease-standard),
+    box-shadow var(--sg-duration-standard) var(--sg-ease-standard),
+    background-color var(--sg-duration-standard) var(--sg-ease-standard),
+    border-color var(--sg-duration-standard) var(--sg-ease-standard);
+  --sg-transition-button:
+    transform var(--sg-duration-fast) var(--sg-ease-in-out),
+    background-color var(--sg-duration-fast) var(--sg-ease-in-out),
+    border-color var(--sg-duration-fast) var(--sg-ease-in-out),
+    box-shadow var(--sg-duration-fast) var(--sg-ease-in-out);
+  --sg-transition-nav:
+    background-color var(--sg-duration-standard) var(--sg-ease-standard),
+    color var(--sg-duration-fast) var(--sg-ease-in-out),
+    backdrop-filter var(--sg-duration-standard) var(--sg-ease-standard);
+  --sg-transition-modal:
+    opacity var(--sg-duration-standard) var(--sg-ease-spring),
+    transform var(--sg-duration-standard) var(--sg-ease-spring);
+
+  /* --------------------------------------------------------------------------
+     5. Z-INDEX LAYERS
+     -------------------------------------------------------------------------- */
+  --sg-z-base: 0;
+  --sg-z-elevated: 10;
+  --sg-z-sticky: 30;
+  --sg-z-navbar: 50;
+  --sg-z-overlay: 70;
+  --sg-z-modal: 80;
+  --sg-z-toast: 90;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sg-duration-fast: 0.01ms;
+    --sg-duration-standard: 0.01ms;
+    --sg-duration-slow: 0.01ms;
+  }
+}
