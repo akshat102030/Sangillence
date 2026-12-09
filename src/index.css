@@ -417,18 +417,11 @@
   position: relative;
 }
 
-/* On Explora, keep navbar above the video (no push-down gap). */
+/* On Explora, keep the global Sangillence navbar sticky above Explora's internal nav. */
 .explora-navbar {
-  position: absolute;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: 60;
-}
-
-/* Override Navbar's built-in bottom margin on this page */
-.explora-page .explora-navbar > nav {
-  margin-bottom: 0 !important;
+  z-index: 210;
 }
 
 /* AI Hackathon iframe sizing */

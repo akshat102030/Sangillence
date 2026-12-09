@@ -11,7 +11,7 @@ function AiHackathonPage() {
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#020b1a]">
+    <div className="min-h-screen overflow-x-clip bg-[#020b1a]">
       <Navbar />
       <AiHackathon />
       <Footer />
