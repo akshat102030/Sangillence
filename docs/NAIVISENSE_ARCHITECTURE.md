@@ -24,7 +24,11 @@ NaiviSense is integrated as a flagship product presented by **Sangillence** insi
 | `src/components/naivisense/navigation/NaiviSenseMobileNav.jsx` | Sticky horizontal scrollable section navigation bar below the Sangillence `Navbar` on `< 1024px`. |
 | `src/components/naivisense/navigation/useActiveNaiviSenseSection.js` | `IntersectionObserver` reading-zone tracker, manual-click lock, bottom guard, and hash history sync. |
 | `src/components/naivisense/navigation/scrollUtils.js` | Shared anchor scroll (`scrollIntoView` + `scroll-margin-top`), reduced-motion check, and hash validator. |
-| `src/components/naivisense/WorkflowIntelligence.jsx` | Section `#workflow-intelligence` — ready for Prompt 10 content & workflow refinement. |
+| `src/components/naivisense/WorkflowIntelligence.jsx` | Section `#workflow-intelligence` — six-stage connected care journey (`Child Profile` → `Progress Tracking`), non-diagnostic framing, and spotlight synthesis. |
+| `src/components/naivisense/workflow/WorkflowJourney.jsx` | Ordered two-row connected stage grid on `md+` and connected vertical timeline on mobile. |
+| `src/components/naivisense/workflow/WorkflowStage.jsx` | Accessible stage node (`<button>`) supporting desktop selection and inline mobile timeline expansion. |
+| `src/components/naivisense/workflow/WorkflowStageDetail.jsx` | Selected-stage spotlight showing plain-language explanation, participants, next-stage connection, and illustrative preview. |
+| `src/components/naivisense/workflow/WorkflowConnector.jsx` | Horizontal and vertical connector visuals styled with theme tokens. |
 | `src/components/naivisense/NaiviSenseCapabilities.jsx` | Section `#capabilities` — three-column responsive capabilities frame. |
 | `src/components/naivisense/NaiviSenseProductTour.jsx` | Section `#product-tour` — ready for Prompt 11 interactive product tour. |
 | `src/components/naivisense/NaiviSenseDemo.jsx` | Section `#book-demo` — ready for Prompt 12 Book a Demo conversion workflow. |

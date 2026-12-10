@@ -924,3 +924,129 @@
   font-size: var(--sg-text-body-sm-size);
   line-height: var(--sg-leading-caption);
 }
+
+/* ============================================================================
+   NaiviSense Workflow Intelligence Journey & Connectors (Prompt 10)
+   ============================================================================ */
+.sg-wf-desktop-item {
+  position: relative;
+  list-style: none;
+}
+
+.sg-wf-connector-h {
+  position: absolute;
+  top: 2rem;
+  left: calc(100% + 0.25rem);
+  width: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  color: var(--sg-border-strong);
+  pointer-events: none;
+  transition: color var(--sg-transition-fast);
+}
+
+.sg-wf-connector-h__line {
+  flex: 1;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.sg-wf-connector-h--active {
+  color: var(--sg-accent-blue);
+}
+
+.sg-wf-mobile-item {
+  display: flex;
+  gap: 0.875rem;
+  list-style: none;
+}
+
+.sg-wf-mobile-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 0.25rem;
+}
+
+.sg-wf-node-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-bg-glass);
+  border: 1px solid var(--sg-border-standard);
+  font-family: var(--sg-font-mono);
+  font-size: 0.6875rem;
+  font-weight: var(--sg-weight-semibold);
+  color: var(--sg-text-secondary);
+  transition: var(--sg-transition-card);
+}
+
+.sg-wf-node-dot--active {
+  background: var(--sg-brand-tint);
+  border-color: var(--sg-accent-blue);
+  color: var(--sg-accent-blue);
+}
+
+.sg-wf-connector-v {
+  width: 1px;
+  flex: 1;
+  min-height: 1.5rem;
+  margin-top: 0.375rem;
+  background-color: var(--sg-border-standard);
+  transition: background-color var(--sg-transition-fast);
+}
+
+.sg-wf-connector-v--active {
+  background-color: var(--sg-accent-blue);
+}
+
+.sg-wf-stage-btn {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sg-space-4);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-glass-subtle-bg);
+  border: 1px solid var(--sg-glass-subtle-border);
+  box-shadow: var(--sg-shadow-1);
+  backdrop-filter: blur(var(--sg-glass-subtle-blur));
+  -webkit-backdrop-filter: blur(var(--sg-glass-subtle-blur));
+  cursor: pointer;
+  transition: var(--sg-transition-card);
+}
+
+.sg-wf-stage-btn:hover {
+  background: var(--sg-glass-standard-bg);
+  border-color: var(--sg-border-strong);
+  box-shadow: var(--sg-shadow-2);
+}
+
+.sg-wf-stage-btn--active {
+  background: var(--sg-glass-elevated-bg);
+  border-color: var(--sg-accent-blue);
+  box-shadow: var(--sg-shadow-2);
+}
+
+.sg-wf-stage-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-bg-elevated);
+  border: 1px solid var(--sg-border-subtle);
+  font-family: var(--sg-font-mono);
+  font-size: var(--sg-text-caption-size);
+  font-weight: var(--sg-weight-semibold);
+  color: var(--sg-text-muted);
+}
+
+.sg-wf-stage-num--active {
+  background: var(--sg-brand-tint);
+  border-color: var(--sg-accent-blue);
+  color: var(--sg-accent-blue);
+}

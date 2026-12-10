@@ -14,3 +14,8 @@ export { default as NaiviSenseSidebar } from './navigation/NaiviSenseSidebar';
 export { default as NaiviSenseMobileNav } from './navigation/NaiviSenseMobileNav';
 export { useActiveNaiviSenseSection } from './navigation/useActiveNaiviSenseSection';
 export { scrollToNaiviSenseSection } from './navigation/scrollUtils';
+
+export { default as WorkflowJourney } from './workflow/WorkflowJourney';
+export { default as WorkflowStage } from './workflow/WorkflowStage';
+export { default as WorkflowStageDetail } from './workflow/WorkflowStageDetail';
+export { default as WorkflowConnector } from './workflow/WorkflowConnector';
