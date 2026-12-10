@@ -18,7 +18,10 @@ function ScrollManager() {
       const targetId = hash.slice(1);
       const targetEl = document.getElementById(targetId);
       if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth' });
+        const prefersReduced =
+          typeof window !== 'undefined' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        targetEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
         return;
       }
     }

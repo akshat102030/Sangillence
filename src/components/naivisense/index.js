@@ -1,4 +1,5 @@
 export { default as NaiviSenseHero } from './NaiviSenseHero';
+export { default as NaiviSenseHeroPreview } from './NaiviSenseHeroPreview';
 export { default as NaiviSenseOverview } from './NaiviSenseOverview';
 export { default as WorkflowIntelligence } from './WorkflowIntelligence';
 export { default as NaiviSenseCapabilities } from './NaiviSenseCapabilities';

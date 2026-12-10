@@ -17,8 +17,9 @@ NaiviSense is integrated as a flagship product presented by **Sangillence** insi
 | `src/components/naivisense/shared/NaiviSenseSection.jsx` | Reusable semantic section wrapper built on `SectionContainer` with `scroll-margin-top` offset for sticky navigation. |
 | `src/components/naivisense/shared/NaiviSenseSectionHeader.jsx` | Consistent heading block wrapping `SectionHeader` with landmark `headingId`. |
 | `src/components/naivisense/shared/NaiviSenseBrandMark.jsx` | Typographic `"Sangillence presents NaiviSense"` product identifier. |
-| `src/components/naivisense/NaiviSenseHero.jsx` | Section `#overview` (`<h1>`) — ready for Prompt 08 visual hero and product intro. |
-| `src/components/naivisense/NaiviSenseOverview.jsx` | Section `#product-overview` — modular product overview container. |
+| `src/components/naivisense/NaiviSenseHero.jsx` | Section `#overview` (`<h1>`) — balanced two-column hero with `NaiviSenseBrandMark`, dual CTAs (`#product-overview`, `#book-demo`), and reduced-motion Framer entrance. |
+| `src/components/naivisense/NaiviSenseHeroPreview.jsx` | Conceptual care workspace interface preview framed for the hero right column without fabricated telemetry. |
+| `src/components/naivisense/NaiviSenseOverview.jsx` | Section `#product-overview` — product introduction (what/who/problem) and 3 concise value highlight cards. |
 | `src/components/naivisense/WorkflowIntelligence.jsx` | Section `#workflow-intelligence` — ready for Prompt 10 content & workflow refinement. |
 | `src/components/naivisense/NaiviSenseCapabilities.jsx` | Section `#capabilities` — three-column responsive capabilities frame. |
 | `src/components/naivisense/NaiviSenseProductTour.jsx` | Section `#product-tour` — ready for Prompt 11 interactive product tour. |
