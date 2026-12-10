@@ -3,6 +3,7 @@ import {
   AboutHero,
   BeliefSection,
   FlagshipProjects,
+  NaivedyamSection,
   VisionMission,
   WhoWeAre,
 } from '../components/about';
@@ -16,7 +17,7 @@ import { ABOUT_PAGE_META } from '../data/company/aboutContent';
  *   2. WhoWeAre
  *   3. VisionMission
  *   4. FlagshipProjects (SOBO + NaiviSense + SIS note)
- *   5. [Prompt 17] Naivedyam Pilot Testing Centre integrates here
+ *   5. NaivedyamSection (#naivedyam — Sangillence Pilot Testing Centre)
  *   6. CompanyTimeline (#company-timeline)
  *   7. [Prompt 18] Company Achievements integrates here
  *   8. BeliefSection
@@ -61,10 +62,8 @@ function AboutPage() {
       <WhoWeAre id="who-we-are" surface="alt" />
       <VisionMission id="vision-mission" surface="default" />
       <FlagshipProjects id="flagship-projects" surface="alt" />
-
-      {/* Prompt 17 integrates Naivedyam Pilot Testing Centre here */}
-
-      <CompanyTimeline id="company-timeline" surface="default" />
+      <NaivedyamSection id="naivedyam" surface="default" />
+      <CompanyTimeline id="company-timeline" surface="alt" />
 
       {/* Prompt 18 integrates Company Achievements here */}
 
