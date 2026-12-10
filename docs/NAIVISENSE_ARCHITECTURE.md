@@ -30,7 +30,13 @@ NaiviSense is integrated as a flagship product presented by **Sangillence** insi
 | `src/components/naivisense/workflow/WorkflowStageDetail.jsx` | Selected-stage spotlight showing plain-language explanation, participants, next-stage connection, and illustrative preview. |
 | `src/components/naivisense/workflow/WorkflowConnector.jsx` | Horizontal and vertical connector visuals styled with theme tokens. |
 | `src/components/naivisense/NaiviSenseCapabilities.jsx` | Section `#capabilities` — three-column responsive capabilities frame. |
-| `src/components/naivisense/NaiviSenseProductTour.jsx` | Section `#product-tour` — ready for Prompt 11 interactive product tour. |
+| `src/components/naivisense/NaiviSenseProductTour.jsx` | Section `#product-tour` — prominent Tour showcase launching the single interactive `NaiviSenseTour` instance and linking to `#book-demo`. |
+| `src/components/naivisense/tour/NaiviSenseTour.jsx` | Controller for the 9-step data-driven Product Tour (`Step 01` → `09`), step bounds, optional completion storage, and `#book-demo` handoff. |
+| `src/components/naivisense/tour/TourDialog.jsx` | Accessible portal modal dialog with body scroll lock, Escape/backdrop dismissal, Tab focus trapping, and close focus restoration. |
+| `src/components/naivisense/tour/TourProgress.jsx` | Progress bar, step counter (`Step 0X of 09`), and direct step jump controls. |
+| `src/components/naivisense/tour/TourStepContent.jsx` | Reduced-motion step renderer displaying grounded copy, conceptual preview frames, and Step 09 closing CTAs. |
+| `src/components/naivisense/tour/TourNavigation.jsx` | Modal footer navigation (`Previous`, `Restart`, `Next`, `Finish Tour`). |
+| `src/data/naivisense/productTour.js` | Centralized 9-step Product Tour content and `TOUR_COMPLETION_STORAGE_KEY`. |
 | `src/components/naivisense/NaiviSenseDemo.jsx` | Section `#book-demo` — ready for Prompt 12 Book a Demo conversion workflow. |
 | `src/components/naivisense/index.js` | Barrel export for NaiviSense sections and shared helpers. |
 

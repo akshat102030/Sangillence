@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   NaiviSenseCapabilities,
   NaiviSenseDemo,
@@ -7,9 +7,11 @@ import {
   NaiviSenseOverview,
   NaiviSenseProductTour,
   NaiviSenseSidebar,
+  NaiviSenseTour,
   WorkflowIntelligence,
   useActiveNaiviSenseSection,
 } from '../components/naivisense';
+import { TOUR_COMPLETION_STORAGE_KEY } from '../data/naivisense/productTour';
 import { naiviSenseMeta, naiviSenseSections } from '../data/naivisense/sections';
 
 const SECTION_COMPONENTS = {
@@ -21,14 +23,46 @@ const SECTION_COMPONENTS = {
   'book-demo': NaiviSenseDemo,
 };
 
+function readTourCompleted() {
+  try {
+    return (
+      typeof window !== 'undefined' &&
+      window.localStorage?.getItem(TOUR_COMPLETION_STORAGE_KEY) === 'true'
+    );
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Main NaiviSense product showcase page composition.
- * Coordinates connected left-side desktop navigation, compact mobile section bar,
- * and IntersectionObserver active-section tracking within CorporateLayout.
+ * Coordinates connected internal navigation, interactive Product Tour modal,
+ * and shared Sangillence CorporateLayout.
  */
 function NaiviSensePage() {
   const { activeSectionId, navigateToSection } =
     useActiveNaiviSenseSection(naiviSenseSections);
+
+  const [isTourOpen, setIsTourOpen] = useState(false);
+  const [hasCompletedTour, setHasCompletedTour] = useState(readTourCompleted);
+  const tourTriggerRef = useRef(null);
+
+  const handleOpenTour = useCallback(
+    (triggerEl = null) => {
+      if (isTourOpen) return;
+      tourTriggerRef.current = triggerEl || document.activeElement;
+      setIsTourOpen(true);
+    },
+    [isTourOpen]
+  );
+
+  const handleCloseTour = useCallback(() => {
+    setIsTourOpen(false);
+  }, []);
+
+  const handleTourCompleted = useCallback(() => {
+    setHasCompletedTour(true);
+  }, []);
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -83,19 +117,35 @@ function NaiviSensePage() {
             const SectionComponent = SECTION_COMPONENTS[section.id];
             if (!SectionComponent) return null;
 
+            const extraProps = {};
+            if (section.id === 'overview') {
+              extraProps.onNavigateSection = navigateToSection;
+              extraProps.onOpenTour = handleOpenTour;
+            } else if (section.id === 'product-tour') {
+              extraProps.onNavigateSection = navigateToSection;
+              extraProps.onOpenTour = handleOpenTour;
+              extraProps.hasCompletedTour = hasCompletedTour;
+            }
+
             return (
               <SectionComponent
                 key={section.id}
                 id={section.id}
                 surface={section.surface}
-                {...(section.id === 'overview'
-                  ? { onNavigateSection: navigateToSection }
-                  : {})}
+                {...extraProps}
               />
             );
           })}
         </div>
       </div>
+
+      <NaiviSenseTour
+        isOpen={isTourOpen}
+        onClose={handleCloseTour}
+        returnFocusRef={tourTriggerRef}
+        onNavigateSection={navigateToSection}
+        onCompleted={handleTourCompleted}
+      />
     </div>
   );
 }

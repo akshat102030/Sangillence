@@ -1050,3 +1050,168 @@
   border-color: var(--sg-accent-blue);
   color: var(--sg-accent-blue);
 }
+
+/* ============================================================================
+   NaiviSense Interactive Product Tour Modal & Controls (Prompt 11)
+   ============================================================================ */
+.sg-tour-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--sg-z-modal);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0;
+  background: var(--sg-bg-overlay);
+  backdrop-filter: blur(var(--sg-glass-subtle-blur));
+  -webkit-backdrop-filter: blur(var(--sg-glass-subtle-blur));
+}
+
+.sg-tour-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: var(--sg-bg-elevated);
+  border: 1px solid var(--sg-border-strong);
+  box-shadow: var(--sg-shadow-4);
+  overflow: hidden;
+  animation: sgTourFadeIn var(--sg-duration-standard) var(--sg-ease-spring);
+}
+
+@media (min-width: 640px) {
+  .sg-tour-backdrop {
+    align-items: center;
+    padding: var(--sg-space-6);
+  }
+
+  .sg-tour-dialog {
+    height: auto;
+    max-width: 56rem;
+    max-height: 90dvh;
+    border-radius: var(--sg-radius-modal);
+    background: var(--sg-glass-strong-bg);
+    border-color: var(--sg-glass-strong-border);
+    backdrop-filter: blur(var(--sg-glass-strong-blur));
+    -webkit-backdrop-filter: blur(var(--sg-glass-strong-blur));
+  }
+}
+
+.sg-tour-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-4);
+  padding: var(--sg-space-4) var(--sg-space-6);
+  border-bottom: 1px solid var(--sg-border-subtle);
+  flex-shrink: 0;
+}
+
+.sg-tour-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--sg-space-6);
+}
+
+.sg-tour-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-3);
+  padding: var(--sg-space-4) var(--sg-space-6);
+  border-top: 1px solid var(--sg-border-subtle);
+  flex-shrink: 0;
+}
+
+.sg-tour-progress-track {
+  width: 100%;
+  height: 0.3125rem;
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-bg-secondary);
+  border: 1px solid var(--sg-border-subtle);
+  overflow: hidden;
+}
+
+.sg-tour-progress-fill {
+  height: 100%;
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-accent-blue);
+  transition: width var(--sg-transition-standard);
+}
+
+.sg-tour-step-list {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.125rem 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sg-tour-step-list::-webkit-scrollbar {
+  display: none;
+}
+
+.sg-tour-step-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.125rem;
+  height: 1.875rem;
+  padding: 0 0.5rem;
+  border-radius: var(--sg-radius-pill);
+  border: 1px solid var(--sg-border-subtle);
+  background: var(--sg-glass-subtle-bg);
+  font-family: var(--sg-font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--sg-weight-medium);
+  color: var(--sg-text-secondary);
+  cursor: pointer;
+  transition: var(--sg-transition-button);
+}
+
+.sg-tour-step-pill:hover {
+  border-color: var(--sg-border-strong);
+  color: var(--sg-text-primary);
+  background: var(--sg-bg-glass-hover);
+}
+
+.sg-tour-step-pill--completed {
+  border-color: var(--sg-border-standard);
+  color: var(--sg-text-primary);
+  background: var(--sg-brand-tint);
+}
+
+.sg-tour-step-pill--active {
+  border-color: var(--sg-accent-blue);
+  background: var(--sg-accent-blue);
+  color: var(--sg-text-on-dark);
+  font-weight: var(--sg-weight-semibold);
+}
+
+.sg-tour-step-pill--active:hover {
+  border-color: var(--sg-accent-blue);
+  background: var(--sg-accent-blue);
+  color: var(--sg-text-on-dark);
+}
+
+@keyframes sgTourFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-tour-dialog {
+    animation: none;
+  }
+}

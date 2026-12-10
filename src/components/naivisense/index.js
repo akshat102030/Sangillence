@@ -19,3 +19,9 @@ export { default as WorkflowJourney } from './workflow/WorkflowJourney';
 export { default as WorkflowStage } from './workflow/WorkflowStage';
 export { default as WorkflowStageDetail } from './workflow/WorkflowStageDetail';
 export { default as WorkflowConnector } from './workflow/WorkflowConnector';
+
+export { default as NaiviSenseTour } from './tour/NaiviSenseTour';
+export { default as TourDialog } from './tour/TourDialog';
+export { default as TourProgress } from './tour/TourProgress';
+export { default as TourStepContent } from './tour/TourStepContent';
+export { default as TourNavigation } from './tour/TourNavigation';

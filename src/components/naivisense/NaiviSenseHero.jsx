@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Calendar } from 'lucide-react';
+import { ArrowRight, Calendar, PlayCircle } from 'lucide-react';
 import { naiviSenseHeroContent } from '../../data/naivisense/sections';
-import { GlassDivider } from '../ui';
+import { GlassButton, GlassDivider } from '../ui';
 import NaiviSenseBrandMark from './shared/NaiviSenseBrandMark';
 import NaiviSenseSection from './shared/NaiviSenseSection';
 import NaiviSenseHeroPreview from './NaiviSenseHeroPreview';
@@ -14,7 +14,12 @@ const MotionDiv = motion.div;
  * Two-column balanced layout presenting parent-product identity, clear messaging,
  * dual conversion CTAs, and an honest conceptual workspace preview.
  */
-function NaiviSenseHero({ id = 'overview', surface = 'default', onNavigateSection = null }) {
+function NaiviSenseHero({
+  id = 'overview',
+  surface = 'default',
+  onNavigateSection = null,
+  onOpenTour = null,
+}) {
   const headingId = `${id}-heading`;
   const shouldReduceMotion = useReducedMotion();
 
@@ -69,6 +74,17 @@ function NaiviSenseHero({ id = 'overview', surface = 'default', onNavigateSectio
                 <ArrowRight size={17} />
               </span>
             </a>
+
+            {onOpenTour && (
+              <GlassButton
+                variant="secondary"
+                size="large"
+                leftIcon={<PlayCircle size={17} />}
+                onClick={(event) => onOpenTour(event.currentTarget)}
+              >
+                Take Product Tour
+              </GlassButton>
+            )}
 
             <a
               href={naiviSenseHeroContent.secondaryCta.href}
