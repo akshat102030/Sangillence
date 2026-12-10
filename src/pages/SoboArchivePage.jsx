@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import {
+  CognitiveModelSection,
+  ResultsExplorer,
   SoboArchiveGallery,
   SoboArchiveHero,
   SoboAwardsOverview,
-  SoboCognitiveModelOverview,
   SoboEventOverview,
-  SoboResultsOverview,
 } from '../components/soboArchive';
 import { SOBO_ARCHIVE_META } from '../data/sobo/archiveContent';
 
@@ -53,8 +53,8 @@ function SoboArchivePage() {
       <SoboArchiveHero id="sobo-archive-overview" surface="default" />
       <SoboEventOverview id="sobo-highlights" surface="alt" />
       <SoboAwardsOverview id="sobo-awards" surface="default" />
-      <SoboCognitiveModelOverview id="sobo-cognitive-model" surface="alt" />
-      <SoboResultsOverview id="sobo-results" surface="default" />
+      <CognitiveModelSection id="sobo-cognitive-model" surface="alt" />
+      <ResultsExplorer id="sobo-results" surface="default" />
       <SoboArchiveGallery id="sobo-gallery" surface="alt" />
     </div>
   );
