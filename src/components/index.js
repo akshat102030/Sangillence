@@ -8,8 +8,6 @@ import CTA from "./Landing/CTA";
 import Hero from "./Landing/Hero";
 import Results from "./Landing/Results";
 import Skills from "./Landing/Skills";
-import Timeline from "./Landing/Timeline";
-import Testimonial from "./Landing/Testimonial";
 import ChartGallery from "./Landing/school_section_performance_leaderboard";
 import SchoolSectionLeaderboard from './Landing/school_section_performance_leaderboard';
 import ScrollToTop from "./common/ScrollToTop";
@@ -34,10 +32,8 @@ export {
     Results,
     Benefits,
     Awards,
-    Timeline,
     Footer,
     FormContainer,
-    Testimonial,
     ChartGallery,
     SchoolSectionLeaderboard,
     ScrollToTop,

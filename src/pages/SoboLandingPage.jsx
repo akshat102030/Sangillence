@@ -5,10 +5,9 @@ import {
   Awards,
   Skills,
   Results,
-  Timeline,
-  Testimonial,
   ScrollToTop,
 } from "../components";
+import SoboLandingArchiveLink from "../components/Landing/SoboLandingArchiveLink";
 
 function SoboLandingPage() {
   useEffect(() => {
@@ -26,12 +25,10 @@ function SoboLandingPage() {
       <Awards />
       <Skills />
       <Results />
-      <Timeline />
-      <Testimonial />
+      <SoboLandingArchiveLink />
       <ScrollToTop />
     </div>
   );
 }
 
 export default SoboLandingPage;
-

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Brain, BookOpen, Target, Users, Globe, Star, Zap, Award, TrendingUp, Shield } from 'lucide-react';
+import { CompanyTimeline } from '../components/company';
 
 const features = [
   {
@@ -589,6 +590,7 @@ function AboutPage() {
         <div className="absolute top-1/2 left-0 w-1 h-16 bg-gradient-to-b from-blue-500 to-purple-500 transform -translate-y-1/2"></div>
         <div className="absolute top-1/2 right-0 w-1 h-16 bg-gradient-to-b from-purple-500 to-blue-500 transform -translate-y-1/2"></div>
       </section>
+      <CompanyTimeline id="company-timeline" surface="alt" />
       <section className="relative py-16 px-4 sm:px-6 md:px-16 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white overflow-hidden">
 
         {/* Background geometric elements */}
