@@ -6,6 +6,7 @@ import { ROUTE_PATHS } from './routePaths';
 
 // Corporate & Flagship Product Pages (lazy-loaded per route)
 const NaiviSensePage = lazy(() => import('../pages/NaiviSensePage'));
+const SoboArchivePage = lazy(() => import('../pages/SoboArchivePage'));
 const AboutPage = lazy(() => import('../pages/AboutPage'));
 const CareersPage = lazy(() => import('../pages/CareersPage'));
 const ContactUsPage = lazy(() => import('../pages/ContactUsPage'));
@@ -67,6 +68,20 @@ function AppRoutes() {
           }
         >
           <Route path={ROUTE_PATHS.NAIVISENSE} element={<NaiviSensePage />} />
+        </Route>
+
+        {/* Dedicated SOBO Historical Archive (reuses CorporateLayout; static path outranks /sobo/:schoolId) */}
+        <Route
+          element={
+            <CorporateLayout
+              productContext={{
+                label: "SOBO'25 Archive",
+                path: ROUTE_PATHS.SOBO_ARCHIVE,
+              }}
+            />
+          }
+        >
+          <Route path={ROUTE_PATHS.SOBO_ARCHIVE} element={<SoboArchivePage />} />
         </Route>
 
         {/* SOBO Portal & School-Access Layout (Navbar + Footer, no corporate re-wrapping of exam UI) */}

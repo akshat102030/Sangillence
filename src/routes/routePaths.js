@@ -12,8 +12,9 @@ export const ROUTE_PATHS = {
   CAREERS: '/careers',
   CONTACT: '/contactUs',
 
-  // SOBO Application & Historical Landing
+  // SOBO Application & Historical Archive
   SOBO: '/sobo',
+  SOBO_ARCHIVE: '/sobo/archive',
   SOBO_ACCESS: '/sobo/access',
   SOBO_SCHOOL: '/sobo/:schoolId',
   SOBO_EXAM: '/sobo/:schoolId/EXAM_PAGE',

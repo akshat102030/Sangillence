@@ -38,6 +38,7 @@ Shares the sticky `Navbar` and `Footer`.
 | Path | Component | Dynamic Params | Notes |
 | --- | --- | --- | --- |
 | `/naivisense` | `NaiviSensePage` | — | Flagship NaiviSense product architecture (`productContext` pill in Navbar). |
+| `/sobo/archive` | `SoboArchivePage` | — | Dedicated SOBO'25 historical archive (`CorporateLayout`; static path outranks `/sobo/:schoolId`). |
 | `/about` | `AboutPage` | — | Company identity & information. |
 | `/careers` | `CareersPage` | — | Careers listings. |
 | `/contactUs` | `ContactUsPage` | — | Contact page (URL preserved for external links). |
