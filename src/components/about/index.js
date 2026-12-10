@@ -5,4 +5,7 @@ export { default as FlagshipProjects } from './FlagshipProjects';
 export { default as NaivedyamSection } from './NaivedyamSection';
 export { default as NaivedyamGallery } from './NaivedyamGallery';
 export { default as NaivedyamImageCard } from './NaivedyamImageCard';
+export { default as AchievementsSection } from './AchievementsSection';
+export { default as AchievementGallery } from './AchievementGallery';
+export { default as AchievementCard } from './AchievementCard';
 export { default as BeliefSection } from './BeliefSection';

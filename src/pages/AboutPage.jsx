@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import {
   AboutHero,
+  AchievementsSection,
   BeliefSection,
   FlagshipProjects,
   NaivedyamSection,
@@ -19,7 +20,7 @@ import { ABOUT_PAGE_META } from '../data/company/aboutContent';
  *   4. FlagshipProjects (SOBO + NaiviSense + SIS note)
  *   5. NaivedyamSection (#naivedyam — Sangillence Pilot Testing Centre)
  *   6. CompanyTimeline (#company-timeline)
- *   7. [Prompt 18] Company Achievements integrates here
+ *   7. AchievementsSection (#achievements — Sangillence Verified Achievements)
  *   8. BeliefSection
  */
 function AboutPage() {
@@ -64,9 +65,7 @@ function AboutPage() {
       <FlagshipProjects id="flagship-projects" surface="alt" />
       <NaivedyamSection id="naivedyam" surface="default" />
       <CompanyTimeline id="company-timeline" surface="alt" />
-
-      {/* Prompt 18 integrates Company Achievements here */}
-
+      <AchievementsSection id="achievements" surface="default" />
       <BeliefSection id="our-belief" surface="alt" />
     </div>
   );
