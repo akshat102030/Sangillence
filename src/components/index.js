@@ -12,13 +12,6 @@ import ChartGallery from "./Landing/school_section_performance_leaderboard";
 import SchoolSectionLeaderboard from './Landing/school_section_performance_leaderboard';
 import ScrollToTop from "./common/ScrollToTop";
 import StudentLoginForm from "./Forms/StudentLoginForm";
-import CareersHeader from "./Careers/CareersHeader";
-import CareersHero from "./Careers/CareersHero";
-import CareersRequirements from "./Careers/CareersRequirements";
-import CareersRoles from "./Careers/CareersRoles";
-import CareersExpectations from "./Careers/CareersExpectations";
-import CareersApply from "./Careers/CareersApply";
-import CareersSocialGood from "./Careers/CareersSocialGood";
 import JeePredictionForm from "./Forms/JeePredictionForm";
 import AiHackathon from "./Hackathon/AiHackathon";
 import ExploraAnimation from "./explora/Animation";
@@ -38,13 +31,6 @@ export {
     SchoolSectionLeaderboard,
     ScrollToTop,
     StudentLoginForm,
-    CareersHeader,
-    CareersHero,
-    CareersRequirements,
-    CareersRoles,
-    CareersExpectations,
-    CareersApply,
-    CareersSocialGood,
     JeePredictionForm,
     AiHackathon,
     ExploraAnimation
