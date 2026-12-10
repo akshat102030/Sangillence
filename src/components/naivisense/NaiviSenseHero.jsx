@@ -5,33 +5,29 @@ import { GlassDivider } from '../ui';
 import NaiviSenseBrandMark from './shared/NaiviSenseBrandMark';
 import NaiviSenseSection from './shared/NaiviSenseSection';
 import NaiviSenseHeroPreview from './NaiviSenseHeroPreview';
+import { scrollToNaiviSenseSection } from './navigation/scrollUtils';
 
 const MotionDiv = motion.div;
-
-/**
- * Scroll smoothly (or instantly if reduced-motion is active) to an on-page
- * section ID even if the URL already carries the target hash.
- */
-function scrollToSection(event, href, shouldReduceMotion) {
-  if (!href?.startsWith('#')) return;
-  const target = document.getElementById(href.slice(1));
-  if (!target) return;
-
-  event.preventDefault();
-  target.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth' });
-  if (window.location.hash !== href) {
-    window.history.replaceState(null, '', href);
-  }
-}
 
 /**
  * NaiviSense Hero Section (#overview).
  * Two-column balanced layout presenting parent-product identity, clear messaging,
  * dual conversion CTAs, and an honest conceptual workspace preview.
  */
-function NaiviSenseHero({ id = 'overview', surface = 'default' }) {
+function NaiviSenseHero({ id = 'overview', surface = 'default', onNavigateSection = null }) {
   const headingId = `${id}-heading`;
   const shouldReduceMotion = useReducedMotion();
+
+  const handleCtaClick = (event, href) => {
+    if (!href?.startsWith('#')) return;
+    const targetId = href.slice(1);
+    if (onNavigateSection) {
+      onNavigateSection(targetId, event);
+      return;
+    }
+    event.preventDefault();
+    scrollToNaiviSenseSection(targetId, { updateHistory: true });
+  };
 
   return (
     <NaiviSenseSection id={id} labelledBy={headingId} surface={surface} padding="lg">
@@ -64,11 +60,7 @@ function NaiviSenseHero({ id = 'overview', surface = 'default' }) {
             <a
               href={naiviSenseHeroContent.primaryCta.href}
               onClick={(event) =>
-                scrollToSection(
-                  event,
-                  naiviSenseHeroContent.primaryCta.href,
-                  shouldReduceMotion
-                )
+                handleCtaClick(event, naiviSenseHeroContent.primaryCta.href)
               }
               className="sg-btn sg-btn--primary sg-btn--large"
             >
@@ -81,11 +73,7 @@ function NaiviSenseHero({ id = 'overview', surface = 'default' }) {
             <a
               href={naiviSenseHeroContent.secondaryCta.href}
               onClick={(event) =>
-                scrollToSection(
-                  event,
-                  naiviSenseHeroContent.secondaryCta.href,
-                  shouldReduceMotion
-                )
+                handleCtaClick(event, naiviSenseHeroContent.secondaryCta.href)
               }
               className="sg-btn sg-btn--outline sg-btn--large"
             >

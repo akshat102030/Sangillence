@@ -3,9 +3,12 @@ import {
   NaiviSenseCapabilities,
   NaiviSenseDemo,
   NaiviSenseHero,
+  NaiviSenseMobileNav,
   NaiviSenseOverview,
   NaiviSenseProductTour,
+  NaiviSenseSidebar,
   WorkflowIntelligence,
+  useActiveNaiviSenseSection,
 } from '../components/naivisense';
 import { naiviSenseMeta, naiviSenseSections } from '../data/naivisense/sections';
 
@@ -20,10 +23,13 @@ const SECTION_COMPONENTS = {
 
 /**
  * Main NaiviSense product showcase page composition.
- * Renders sections strictly from naiviSenseSections inside CorporateLayout
- * (shared Sangillence Navbar + Footer). Left-side internal navigation arrives in Prompt 09.
+ * Coordinates connected left-side desktop navigation, compact mobile section bar,
+ * and IntersectionObserver active-section tracking within CorporateLayout.
  */
 function NaiviSensePage() {
+  const { activeSectionId, navigateToSection } =
+    useActiveNaiviSenseSection(naiviSenseSections);
+
   useEffect(() => {
     const previousTitle = document.title;
     document.title = naiviSenseMeta.title;
@@ -59,19 +65,36 @@ function NaiviSensePage() {
 
   return (
     <div className="sg-naivisense-page" data-naivisense-layout="page">
-      <div className="sg-naivisense-content">
-        {naiviSenseSections.map((section) => {
-          const SectionComponent = SECTION_COMPONENTS[section.id];
-          if (!SectionComponent) return null;
+      <NaiviSenseMobileNav
+        sections={naiviSenseSections}
+        activeSectionId={activeSectionId}
+        onNavigate={navigateToSection}
+      />
 
-          return (
-            <SectionComponent
-              key={section.id}
-              id={section.id}
-              surface={section.surface}
-            />
-          );
-        })}
+      <div className="sg-naivisense-shell">
+        <NaiviSenseSidebar
+          sections={naiviSenseSections}
+          activeSectionId={activeSectionId}
+          onNavigate={navigateToSection}
+        />
+
+        <div className="sg-naivisense-content">
+          {naiviSenseSections.map((section) => {
+            const SectionComponent = SECTION_COMPONENTS[section.id];
+            if (!SectionComponent) return null;
+
+            return (
+              <SectionComponent
+                key={section.id}
+                id={section.id}
+                surface={section.surface}
+                {...(section.id === 'overview'
+                  ? { onNavigateSection: navigateToSection }
+                  : {})}
+              />
+            );
+          })}
+        </div>
       </div>
     </div>
   );

@@ -17,9 +17,13 @@ NaiviSense is integrated as a flagship product presented by **Sangillence** insi
 | `src/components/naivisense/shared/NaiviSenseSection.jsx` | Reusable semantic section wrapper built on `SectionContainer` with `scroll-margin-top` offset for sticky navigation. |
 | `src/components/naivisense/shared/NaiviSenseSectionHeader.jsx` | Consistent heading block wrapping `SectionHeader` with landmark `headingId`. |
 | `src/components/naivisense/shared/NaiviSenseBrandMark.jsx` | Typographic `"Sangillence presents NaiviSense"` product identifier. |
-| `src/components/naivisense/NaiviSenseHero.jsx` | Section `#overview` (`<h1>`) — balanced two-column hero with `NaiviSenseBrandMark`, dual CTAs (`#product-overview`, `#book-demo`), and reduced-motion Framer entrance. |
+| `src/components/naivisense/NaiviSenseHero.jsx` | Section `#overview` (`<h1>`) — balanced two-column hero with `NaiviSenseBrandMark`, dual CTAs (`#product-overview`, `#book-demo`) wired to shared section scroll navigation, and reduced-motion Framer entrance. |
 | `src/components/naivisense/NaiviSenseHeroPreview.jsx` | Conceptual care workspace interface preview framed for the hero right column without fabricated telemetry. |
 | `src/components/naivisense/NaiviSenseOverview.jsx` | Section `#product-overview` — product introduction (what/who/problem) and 3 concise value highlight cards. |
+| `src/components/naivisense/navigation/NaiviSenseSidebar.jsx` | Connected sticky desktop left-side section navigation inside `.sg-naivisense-shell`. |
+| `src/components/naivisense/navigation/NaiviSenseMobileNav.jsx` | Sticky horizontal scrollable section navigation bar below the Sangillence `Navbar` on `< 1024px`. |
+| `src/components/naivisense/navigation/useActiveNaiviSenseSection.js` | `IntersectionObserver` reading-zone tracker, manual-click lock, bottom guard, and hash history sync. |
+| `src/components/naivisense/navigation/scrollUtils.js` | Shared anchor scroll (`scrollIntoView` + `scroll-margin-top`), reduced-motion check, and hash validator. |
 | `src/components/naivisense/WorkflowIntelligence.jsx` | Section `#workflow-intelligence` — ready for Prompt 10 content & workflow refinement. |
 | `src/components/naivisense/NaiviSenseCapabilities.jsx` | Section `#capabilities` — three-column responsive capabilities frame. |
 | `src/components/naivisense/NaiviSenseProductTour.jsx` | Section `#product-tour` — ready for Prompt 11 interactive product tour. |
@@ -37,8 +41,8 @@ NaiviSense is integrated as a flagship product presented by **Sangillence** insi
 | 5 | `product-tour` | Product Tour | `default` | Prompt 11 |
 | 6 | `book-demo` | Book a Demo | `alt` | Prompt 12 |
 
-## 4. Preparation for Prompt 09 (Internal Sidebar Navigation)
+## 4. Connected Internal Navigation (Prompt 09)
 
-- Every section receives its `id` and `scroll-margin-top: calc(var(--sg-navbar-height) + var(--sg-space-6))` via `.sg-naivisense-section` in `src/styles/components.css`.
-- `naiviSenseSections` matches the exact DOM render order in `NaiviSensePage`.
-- `.sg-naivisense-page` + `.sg-naivisense-content` provide clean non-scrolling wrappers without nested scrollbars so Prompt 09 can add the sibling left-side navigation column (`--sg-sidebar-width`) cleanly.
+- Desktop (`>= 1024px`) renders `.sg-naivisense-sidebar` as a sticky column inside `.sg-naivisense-shell` (`top: calc(var(--sg-navbar-height) + var(--sg-space-6))`), stopping cleanly above the shared `Footer`.
+- Mobile & tablet (`< 1024px`) transform the sidebar into `.sg-naivisense-mobile-nav`, sticky beneath the Sangillence `Navbar` (`top: var(--sg-navbar-height)`) with horizontal pill scrolling and scroll offsets of `calc(var(--sg-navbar-height) + 3.5rem)`.
+- `useActiveNaiviSenseSection` uses a single `IntersectionObserver` (`rootMargin: '-18% 0px -45% 0px'`) with a `scrollend`/timeout click lock and bottom-of-page guard (`book-demo`) so manual scrolling updates active state cleanly while click-navigation does not flicker.

@@ -9,3 +9,8 @@ export { default as NaiviSenseDemo } from './NaiviSenseDemo';
 export { default as NaiviSenseSection } from './shared/NaiviSenseSection';
 export { default as NaiviSenseSectionHeader } from './shared/NaiviSenseSectionHeader';
 export { default as NaiviSenseBrandMark } from './shared/NaiviSenseBrandMark';
+
+export { default as NaiviSenseSidebar } from './navigation/NaiviSenseSidebar';
+export { default as NaiviSenseMobileNav } from './navigation/NaiviSenseMobileNav';
+export { useActiveNaiviSenseSection } from './navigation/useActiveNaiviSenseSection';
+export { scrollToNaiviSenseSection } from './navigation/scrollUtils';
