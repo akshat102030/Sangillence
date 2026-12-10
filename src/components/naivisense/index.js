@@ -25,3 +25,7 @@ export { default as TourDialog } from './tour/TourDialog';
 export { default as TourProgress } from './tour/TourProgress';
 export { default as TourStepContent } from './tour/TourStepContent';
 export { default as TourNavigation } from './tour/TourNavigation';
+
+export { default as DemoRequestForm } from './demo/DemoRequestForm';
+export { default as DemoFormField } from './demo/DemoFormField';
+export { default as DemoSubmissionStatus } from './demo/DemoSubmissionStatus';

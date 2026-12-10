@@ -1215,3 +1215,66 @@
     animation: none;
   }
 }
+
+/* ============================================================================
+   NaiviSense Book a Demo Form Controls (Prompt 12)
+   ============================================================================ */
+.sg-demo-label {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--sg-font-sans);
+  font-size: var(--sg-text-body-sm-size);
+  font-weight: var(--sg-weight-semibold);
+  color: var(--sg-text-primary);
+}
+
+.sg-demo-control {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--sg-radius-input);
+  background-color: var(--sg-bg-elevated);
+  border: 1px solid var(--sg-border-standard);
+  color: var(--sg-text-primary);
+  font-family: var(--sg-font-sans);
+  font-size: var(--sg-text-body-sm-size);
+  line-height: 1.4;
+  transition:
+    border-color var(--sg-transition-fast),
+    box-shadow var(--sg-transition-fast),
+    background-color var(--sg-transition-fast);
+}
+
+.sg-demo-control::placeholder {
+  color: var(--sg-text-muted);
+}
+
+.sg-demo-control option {
+  background-color: var(--sg-bg-elevated);
+  color: var(--sg-text-primary);
+}
+
+.sg-demo-control:focus {
+  outline: none;
+  border-color: var(--sg-border-focus);
+  box-shadow: 0 0 0 3px var(--sg-brand-tint);
+}
+
+.sg-demo-control:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sg-demo-control--error {
+  border-color: var(--sg-status-error);
+}
+
+.sg-demo-control--error:focus {
+  border-color: var(--sg-status-error);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+}
+
+.sg-demo-textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}

@@ -37,7 +37,12 @@ NaiviSense is integrated as a flagship product presented by **Sangillence** insi
 | `src/components/naivisense/tour/TourStepContent.jsx` | Reduced-motion step renderer displaying grounded copy, conceptual preview frames, and Step 09 closing CTAs. |
 | `src/components/naivisense/tour/TourNavigation.jsx` | Modal footer navigation (`Previous`, `Restart`, `Next`, `Finish Tour`). |
 | `src/data/naivisense/productTour.js` | Centralized 9-step Product Tour content and `TOUR_COMPLETION_STORAGE_KEY`. |
-| `src/components/naivisense/NaiviSenseDemo.jsx` | Section `#book-demo` — ready for Prompt 12 Book a Demo conversion workflow. |
+| `src/components/naivisense/NaiviSenseDemo.jsx` | Section `#book-demo` — two-column Book a Demo experience pairing walkthrough expectations/verified contact info with `DemoRequestForm`. |
+| `src/components/naivisense/demo/DemoRequestForm.jsx` | Client-validated form with first-invalid focus, duplicate-submit guard, privacy notice, and truthful state handling. |
+| `src/components/naivisense/demo/DemoFormField.jsx` | Accessible label/input/select/textarea wrapper with `aria-invalid`, `aria-describedby`, and character limits. |
+| `src/components/naivisense/demo/DemoSubmissionStatus.jsx` | Live `status`/`alert` feedback for submitting, backend confirmation, or missing-backend `mailto:` fallback. |
+| `src/services/demoRequestService.js` | Submission adapter (`VITE_DEMO_API_URL` + `AbortController` timeout + truthful `sangillence@gmail.com` fallback). |
+| `src/utils/demoFormValidation.js` | Pure field normalization, character limits, options, and validation rules. |
 | `src/components/naivisense/index.js` | Barrel export for NaiviSense sections and shared helpers. |
 
 ## 3. Section Order & Stable Anchor IDs
